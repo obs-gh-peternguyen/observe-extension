@@ -1,0 +1,12 @@
+src
+out
+node_modules
+.vscode-test
+*.vsix
+tsconfig.json
+webpack.config.js
+.eslintrc*
+api-1.yaml
+exporter.py
+function.md
+verb.md

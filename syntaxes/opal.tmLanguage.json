@@ -1,0 +1,81 @@
+{
+  "name": "OPAL",
+  "scopeName": "source.opal",
+  "fileTypes": ["opal"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#dataset_refs" },
+    { "include": "#verbs" },
+    { "include": "#functions" },
+    { "include": "#operators" },
+    { "include": "#keywords" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.line.hash.opal",
+      "match": "#.*$"
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.opal",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            { "name": "constant.character.escape.opal", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.quoted.single.opal",
+          "begin": "'",
+          "end": "'",
+          "patterns": [
+            { "name": "constant.character.escape.opal", "match": "\\\\." }
+          ]
+        },
+        {
+          "name": "string.regexp.opal",
+          "begin": "/",
+          "end": "/[gimsuy]*",
+          "patterns": [
+            { "name": "constant.character.escape.opal", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.opal",
+      "match": "\\b-?\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b"
+    },
+    "dataset_refs": {
+      "name": "variable.other.opal",
+      "match": "@[a-zA-Z_][a-zA-Z0-9_\\.]*"
+    },
+    "verbs": {
+      "name": "keyword.control.opal",
+      "match": "\\b(aggregate|align|always|bottomk|bucketize|changelog|coldrop|colenum|colimmutable|colmake|colpick|colregex|colrename|colshow|dedup|distinct|drop_col|drop_interface|droptime|exists|extract_regex|fill|filter|filter_last|fkdrop|flatten|flatten_all|flatten_leaves|flatten_single|flattenall|flattenleaves|flattensingle|follow|follow_not|fulljoin|histogram|interface|join|leftjoin|limit|lookup|lookup_ip_info|make_col|make_event|make_interval|make_metric|make_reference|make_resource|make_session|make_table|makeresource|makesession|merge_event|merge_events|mergeevent|never|not_exists|pick_col|pivot|reaggregate|rename_col|rollup|set_col_enum|set_col_immutable|set_col_searchable|set_col_visible|set_label|set_link|set_metric|set_metric_metadata|set_pk|set_primary_key|set_timestamp|set_valid_from|set_valid_to|setlabel|setpk|setvf|setvt|sort|statsby|surrounding|timechart|timeshift|timestats|timewrap|topk|union|unpivot|unset_all_links|unset_keys|unset_link|unsort|update_resource|addkey|addmetric|addfk|colshow|droptime|fkdrop|makeresource|makesession|reaggregate)\\b"
+    },
+    "functions": {
+      "name": "support.function.opal",
+      "match": "\\b(abs|any|any_not_null|any_null|append_item|arccos_deg|arccos_rad|arcsin_deg|arcsin_rad|arctan_deg|arctan_rad|array|array_agg|array_agg_distinct|array_contains|array_distinct|array_length|array_max|array_min|array_null|array_pivot|array_to_string|array_union_agg|array_unpivot|arrays_overlap|asc|avg|bin_end_time|bin_size|bin_start_time|bool|bool_null|case|ceil|check_json|coalesce|concat_arrays|concat_strings|contains|cos_deg|cos_rad|count|count_distinct|count_distinct_exact|countdistinct|countdistinctexact|decode_base64|decode_uri|decode_uri_component|decodebase64|degrees|delta|delta_monotonic|dense_rank|denserank|deriv|desc|detect_browser|drop_fields|duration|duration_hr|duration_min|duration_ms|duration_null|duration_sec|editdistance|embed_sql_params|encode_base64|encode_uri|encode_uri_component|encodebase64|ends_with|endswith|ewma|exp|exponential_histogram_null|first|first_not_null|float64|float64_null|floor|format_time|frame|frame_exact|frame_following|frame_preceding|from_milliseconds|from_nanoseconds|from_seconds|get_field|get_item|get_jmespath|get_regex|get_regex_all|group_by|groupby|hash|hash_agg|hash_agg_distinct|haversine_distance_km|histogram_combine|histogram_fraction|histogram_null|histogram_quantile|if|if_null|ifnull|index_of_item|insert_item|int64|int64_null|int64_to_ipv4|int_div|intersect_arrays|ipv4|ipv4_address_in_network|ipv4_network_int64|ipv4_to_int64|is_null|isnull|label|lag|lag_not_null|last|last_not_null|lead|lead_not_null|left|like|ln|log|lower|lpad|lt|lte|ltrim|m|m_exponential_histogram|m_histogram|m_object|m_tdigest|make_array|make_array_range|make_fields|make_object|makeobject|match_regex|match_regex_all|max|median|median_exact|medianexact|merge_objects|metric|milliseconds|min|mod|nanoseconds|ne|now|nullsfirst|nullslast|numeric_null|object|object_agg|object_keys|object_null|on|options|order_by|orderby|otel_exponential_histogram_quantile|otel_exponential_histogram_sum|otel_histogram_quantile|otel_histogram_sum|parse_csv|parse_duration|parse_hex|parse_ip|parse_isotime|parse_json|parse_kvs|parse_timestamp|parse_url|parsehex|parseip|parseisotime|parsejson|parsekvs|parseurl|path_exists|percentile|percentile_cont|percentile_disc|percentilecont|percentiledisc|pi|pick_fields|pivot_array|pk|position|pow|prepend_item|primary_key|primarykey|prom_quantile|query_end_time|query_start_time|queryendtime|querystarttime|radians|rank|rate|regex|regex_match|regex_replace|replace|replace_regex|right|row_end_time|row_endtime|row_number|row_start_time|row_timestamp|rownumber|rpad|rtrim|same|search|seconds|sha2|sin_deg|sin_rad|slice_array|sort_array|split|split_part|sqrt|starts_with|startswith|stddev|strcat|string|string_agg|string_agg_distinct|string_concat|string_null|strlen|substring|sum|tags|tan_deg|tan_rad|tdigest|tdigest_agg|tdigest_combine|tdigest_null|tdigest_quantile|timestamp_ms|timestamp_ns|timestamp_null|timestamp_s|to_days|to_hours|to_milliseconds|to_minutes|to_nanoseconds|to_seconds|to_weeks|tokenize|tokenize_part|topk_agg|trim|tuple|uniform|unpivot_array|upper|valid_for|validfor|variant_null|variant_type_name|width_bucket|window|zipf)\\b"
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.opal",
+          "match": "\\b(and|or|not|true|false|null)\\b"
+        },
+        {
+          "name": "keyword.operator.opal",
+          "match": "(!=|<=|>=|==|=|<|>|\\|)"
+        }
+      ]
+    },
+    "keywords": {
+      "name": "keyword.other.opal",
+      "match": "\\b(on|as|by|with|in|of)\\b"
+    }
+  }
+}

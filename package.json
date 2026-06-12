@@ -1,0 +1,113 @@
+{
+  "name": "observe-vscode",
+  "displayName": "Observe",
+  "description": "Browse and query your Observe account from VS Code",
+  "version": "0.1.0",
+  "publisher": "observe",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/obs-gh-peternguyen/observe-extension"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "observe-sidebar",
+          "title": "Observe",
+          "icon": "media/observe.svg"
+        }
+      ]
+    },
+    "views": {
+      "observe-sidebar": [
+        {
+          "id": "observeExplorer",
+          "name": "Observe",
+          "type": "webview",
+          "icon": "media/observe.svg",
+          "contextualTitle": "Observe"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "observe.login",
+        "title": "Observe: Login",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "observe.logout",
+        "title": "Observe: Logout",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "observe.refresh",
+        "title": "Observe: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "observe.openOpal",
+        "title": "Observe: Open OPAL Editor",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "observe.openResource",
+        "title": "Observe: Open Resource"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "observe.refresh",
+          "when": "view == observeExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "observe.logout",
+          "when": "view == observeExplorer",
+          "group": "navigation"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "opal",
+        "aliases": ["OPAL", "opal"],
+        "extensions": [".opal"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "opal",
+        "scopeName": "source.opal",
+        "path": "./syntaxes/opal.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.x",
+    "@typescript-eslint/eslint-plugin": "^6.x",
+    "@typescript-eslint/parser": "^6.x",
+    "eslint": "^8.x",
+    "ts-loader": "^9.x",
+    "typescript": "^5.x",
+    "webpack": "^5.x",
+    "webpack-cli": "^5.x"
+  }
+}
